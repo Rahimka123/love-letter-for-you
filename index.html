@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Для Любимой💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+<div class="container">
+
+  <h1>Ты едешь за мечтой</h1>
+  <p>Я знаю, как тебе сейчас волнительно. 
+    Поезд едет, города меняются,
+    а ты всё равно остаёшься собой — сильной, 
+    красивой и настоящей.</p>
+
+  <div class="heart-container">
+    <img src="img/1.jpg" class="heart-slide">
+    <img src="img/2.jpg" class="heart-slide">
+    <img src="img/3.jpg" class="heart-slide">
+    <img src="img/4.jpg" class="heart-slide">
+    <div class="heart-text">Это моё сердце</div>
+  </div>
+
+  <p class="quote">Когда ты танцуешь, мир подстраивается под твой ритм.</p>
+
+  <div class="video-block">
+    <video src="video/dance1.mp4" muted playsinline loop></video>
+  </div>
+  
+<a href="letter.html" class="letter-btn">Прочитать письмо</a>
+
+  <footer>Я с тобой. Всегда.</footer>
+</div>
+
+<script>
+
+const slides = document.querySelectorAll('.heart-slide');
+let current = 0;
+function showSlide(){
+  slides.forEach((img,i)=>img.style.opacity=(i===current?1:0));
+  current = (current+1)%slides.length;
+}
+showSlide();
+setInterval(showSlide,2500);
+
+const videos = document.querySelectorAll("video");
+const observer = new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){entry.target.play();}
+    else{entry.target.pause();}
+  });
+},{threshold:0.6});
+videos.forEach(video=>observer.observe(video));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,83 @@
+/* ===== БАЗА ===== */
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Montserrat', sans-serif; }
+body { background-color: #ff61a4; color:white; min-height:100vh; padding:20px; }
+
+/* ===== КОНТЕЙНЕР ===== */
+.container { max-width:420px; margin:auto; animation: fadeIn 2s ease; text-align:center; }
+
+/* ===== ЗАГОЛОВОК И ТЕКСТ ===== */
+h1 { font-size:28px; font-weight:700; margin-bottom:12px; text-shadow:0 0 20px rgba(255,255,255,0.3);}
+p { font-size:15px; line-height:1.6; opacity:0.85; margin-bottom:24px; }
+
+/* ===== СЕРДЦЕ С ФОТО СЛАЙД-ШОУ И МАСКОЙ WEBP ===== */
+.heart-container {
+  width: 300px; height:300px; margin:40px auto; position:relative; overflow:hidden;
+  animation: pulse 2s infinite, float 4s ease-in-out infinite;
+
+  /* Маска из WebP сердца */
+  -webkit-mask-image: url('img/heart.webp');
+  -webkit-mask-repeat: no-repeat;
+  -webkit-mask-size: cover;
+  -webkit-mask-position: center;
+  mask-image: url('img/heart.webp');
+  mask-repeat: no-repeat;
+  mask-size: cover;
+  mask-position: center;
+
+  box-shadow:0 0 50px rgba(255,255,255,0.4), 0 0 100px rgba(255,122,217,0.3);
+}
+
+.heart-container img {
+  position:absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;
+  opacity:0; transition: opacity 1s, transform 0.5s;
+}
+.heart-container img:hover { transform: scale(1.05) rotate(3deg); }
+
+.heart-text {
+  position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);
+  font-weight:700; font-size:22px; text-shadow:0 0 25px rgba(255,255,255,0.8);
+}
+
+/* ===== ВИДЕО ===== */
+.video-block { margin:40px 0; display:flex; flex-direction:column; gap:24px; }
+.video-block video {
+  width:100%; border-radius:22px; box-shadow:0 0 50px rgba(255,255,255,0.3), 0 0 100px rgba(255,122,217,0.2);
+  object-fit:cover; animation:fadeIn 2s ease;
+  transition: transform 0.3s;
+}
+.video-block video:hover { transform: scale(1.02); }
+
+/* ===== ЦИТАТА И ФУТЕР ===== */
+.quote { font-style:italic; font-size:14px; opacity:0.7; text-align:center; margin-top:20px; }
+footer { margin-top:40px; font-size:12px; opacity:0.4; text-align:center; }
+
+/* ===== АНИМАЦИИ ===== */
+@keyframes fadeIn { from {opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);} }
+@keyframes pulse { 0%,100%{transform:scale(1);} 50%{transform:scale(1.05);} }
+@keyframes float { 0%{transform:translateY(0px);} 50%{transform:translateY(-8px);} 100%{transform:translateY(0px);} }
+
+/* ===== МОБИЛКА ===== */
+@media(max-width:480px){
+  .heart-container{width:260px;height:260px;}
+  .heart-text{font-size:18px;}
+}
+
+.letter-btn {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 16px 28px;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  border-radius: 40px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 0 30px rgba(255,255,255,0.3);
+  transition: all 0.3s ease;
+}
+
+.letter-btn:hover {
+  background: rgba(255,255,255,0.3);
+  box-shadow: 0 0 50px rgba(255,255,255,0.6);
+  transform: scale(1.05);
+}
